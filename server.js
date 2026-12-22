@@ -960,109 +960,65 @@ async function api(req, res, url) {
   if (!u) return;
 
   /* ---------- DASHBOARD ---------- */
-
-  if (
-    req.method === 'GET' &&
-    url.pathname === '/api/dashboard'
-  ) {
+  if (req.method === 'GET' && url.pathname === '/api/dashboard') {
     const rid = u.restaurant_id;
-
-    const today =
-      db.prepare(
-        `SELECT
-           COUNT(*) AS orders,
-           COALESCE(SUM(CASE WHEN status!='cancelled' THEN total ELSE 0 END),0) AS revenue
-         FROM orders
-         WHERE restaurant_id=?
-         AND date(created_at,'localtime')
-             =date('now','localtime')`
-      ).get(rid);
-
-    const active =
-      db.prepare(
-        `SELECT COUNT(*) AS n
-         FROM orders
-         WHERE restaurant_id=?
-         AND status IN ('new','preparing')`
-      ).get(rid).n;
-
-    const avg =
-      db.prepare(
-        `SELECT
-           COALESCE(
-             ROUND(
-               AVG(
-                 (julianday('now') -
-                  julianday(created_at)) * 1440
-               )
-             ),
-             0
-           ) AS minutes
-         FROM orders
-         WHERE restaurant_id=?
-         AND date(created_at,'localtime')
-             =date('now','localtime')
-         AND status IN ('new','preparing')`
-      ).get(rid).minutes;
-
-    const top =
-      db.prepare(
-        `SELECT
-           oi.product_name,
-           SUM(oi.quantity) AS qty
-         FROM order_items oi
-         JOIN orders o ON o.id=oi.order_id
-         WHERE o.restaurant_id=?
-           AND o.status!='cancelled'
-           AND date(o.created_at,'localtime')=date('now','localtime')
-         GROUP BY oi.product_name
-         ORDER BY qty DESC
-         LIMIT 5`
-      ).all(rid);
-
-    const salesWeek =
-      db.prepare(
-        `SELECT
-           date(created_at,'localtime') AS day,
-           COALESCE(SUM(CASE WHEN status!='cancelled' THEN total ELSE 0 END),0) AS revenue
-         FROM orders
-         WHERE restaurant_id=?
-           AND date(created_at,'localtime') >= date('now','localtime','-6 days')
-         GROUP BY date(created_at,'localtime')
-         ORDER BY day`
-      ).all(rid);
-
-    const recent =
-      db.prepare(
-        `SELECT
-           o.*,
-           GROUP_CONCAT(
-             oi.quantity || 'x ' ||
-             oi.product_name ||
-             CASE
-               WHEN oi.options_text != ''
-               THEN ' (' || oi.options_text || ')'
-               ELSE ''
-             END,
-             ', '
-           ) AS items
-         FROM orders o
-         LEFT JOIN order_items oi
-           ON oi.order_id=o.id
-         WHERE o.restaurant_id=?
-         GROUP BY o.id
-         ORDER BY o.id DESC
-         LIMIT 10`
-      ).all(rid);
-
-    return send(res, 200, {
-      today,
-      active,
-      avg,
-      top,
-      salesWeek,
-      recent
-    });
+    const period = ['7d', '30d', 'month'].includes(url.searchParams.get('period'))
+      ? url.searchParams.get('period') : '7d';
+    const ranges = {
+      '7d': {
+        currentStart: "date('now','localtime','-6 days')",
+        previousStart: "date('now','localtime','-13 days')",
+        previousEnd: "date('now','localtime','-6 days')"
+      },
+      '30d': {
+        currentStart: "date('now','localtime','-29 days')",
+        previousStart: "date('now','localtime','-59 days')",
+        previousEnd: "date('now','localtime','-29 days')"
+      },
+      'month': {
+        currentStart: "date('now','localtime','start of month')",
+        previousStart: "date('now','localtime','start of month','-1 month')",
+        previousEnd: "date('now','localtime','start of month')"
+      }
+    };
+    const range = ranges[period];
+    const today = db.prepare(
+      "SELECT COUNT(*) AS orders, COALESCE(SUM(CASE WHEN status!='cancelled' THEN total ELSE 0 END),0) AS revenue " +
+      "FROM orders WHERE restaurant_id=? AND date(created_at,'localtime')=date('now','localtime')"
+    ).get(rid);
+    const active = db.prepare(
+      "SELECT COUNT(*) AS n FROM orders WHERE restaurant_id=? AND status IN ('new','preparing')"
+    ).get(rid).n;
+    const avg = db.prepare(
+      "SELECT COALESCE(ROUND(AVG((julianday('now')-julianday(created_at))*1440),0),0) AS minutes " +
+      "FROM orders WHERE restaurant_id=? AND date(created_at,'localtime')=date('now','localtime') " +
+      "AND status IN ('new','preparing')"
+    ).get(rid).minutes;
+    const top = db.prepare(
+      "SELECT oi.product_name,SUM(oi.quantity) AS qty FROM order_items oi " +
+      "JOIN orders o ON o.id=oi.order_id WHERE o.restaurant_id=? AND o.status!='cancelled' " +
+      "AND date(o.created_at,'localtime')=date('now','localtime') " +
+      "GROUP BY oi.product_name ORDER BY qty DESC LIMIT 5"
+    ).all(rid);
+    const sales = db.prepare(
+      "SELECT date(created_at,'localtime') AS day, " +
+      "COALESCE(SUM(CASE WHEN status!='cancelled' THEN total ELSE 0 END),0) AS revenue " +
+      "FROM orders WHERE restaurant_id=? AND date(created_at,'localtime') >= " + range.currentStart +
+      " AND date(created_at,'localtime') <= date('now','localtime') " +
+      "GROUP BY date(created_at,'localtime') ORDER BY day"
+    ).all(rid);
+    const previousRevenue = db.prepare(
+      "SELECT COALESCE(SUM(CASE WHEN status!='cancelled' THEN total ELSE 0 END),0) AS revenue " +
+      "FROM orders WHERE restaurant_id=? AND date(created_at,'localtime') >= " + range.previousStart +
+      " AND date(created_at,'localtime') < " + range.previousEnd
+    ).get(rid).revenue;
+    const recent = db.prepare(
+      "SELECT o.*, GROUP_CONCAT(oi.quantity || 'x ' || oi.product_name || " +
+      "CASE WHEN oi.options_text != '' THEN ' (' || oi.options_text || ')' ELSE '' END, ', ') AS items " +
+      "FROM orders o LEFT JOIN order_items oi ON oi.order_id=o.id " +
+      "WHERE o.restaurant_id=? GROUP BY o.id ORDER BY o.id DESC LIMIT 10"
+    ).all(rid);
+    return send(res, 200, { today, active, avg, top, sales, previousRevenue, period, recent });
   }
 
   /* ---------- ORDERS ---------- */
