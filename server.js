@@ -1208,6 +1208,81 @@ async function api(req, res, url) {
     });
   }
 
+  /* ---------- STARTER MENU: SPECIALITES IVOIRIENNES ---------- */
+  if (req.method === 'POST' && url.pathname === '/api/menu/starter-pack') {
+    const catalog = [
+      { category: 'Poissons braisés', items: [
+        ['Carpe braisée', 5000, 'Carpe fraîche braisée au feu de bois, servie avec attiéké et oignons.'],
+        ['Tilapia braisé', 6000, 'Tilapia grillé, marinade maison et accompagnement au choix.'],
+        ['Capitaine braisé', 8000, 'Poisson capitaine braisé, sauce pimentée à part.'],
+        ['Machoiron sauce tomate', 5000, 'Machoiron mijoté dans une sauce tomate relevée.'],
+        ['Poisson frit', 4500, 'Poisson doré et croustillant, accompagné de condiments frais.']
+      ]},
+      { category: 'Grillades & viandes', items: [
+        ['Poulet braisé entier', 5000, 'Poulet mariné aux épices maison et braisé au charbon.'],
+        ['Demi-poulet braisé', 3000, 'Demi-poulet tendre, peau légèrement croustillante.'],
+        ['Poulet pané', 3500, 'Morceaux de poulet croustillants, assaisonnement maison.'],
+        ['Brochettes de bœuf', 2500, 'Brochettes grillées minute et relevées.'],
+        ['Côte de porc grillée', 5000, 'Côte marinée puis grillée, sauce au choix.']
+      ]},
+      { category: 'Plats & spécialités', items: [
+        ['Attiéké poisson', 4500, 'Attiéké frais, poisson et garniture d’oignons-tomates.'],
+        ['Kedjenou de poulet', 4500, 'Poulet mijoté à l’étouffée avec légumes et épices.'],
+        ['Riz sauce graine', 2500, 'Riz accompagné d’une sauce graine généreuse.'],
+        ['Placali sauce kopè', 2500, 'Placali et sauce gombo, poisson selon arrivage.'],
+        ['Riz gras au poulet', 2500, 'Riz parfumé aux légumes et morceaux de poulet.']
+      ]},
+      { category: 'Accompagnements', items: [
+        ['Attiéké portion', 700, 'Portion d’attiéké frais.'],
+        ['Alloco', 1000, 'Bananes plantain mûres, frites à la minute.'],
+        ['Frites de pommes de terre', 1000, 'Frites dorées et croustillantes.'],
+        ['Igname frite', 1500, 'Bâtonnets d’igname frits.'],
+        ['Salade fraîche', 1000, 'Tomates, oignons, concombre et vinaigrette maison.']
+      ]},
+      { category: 'Boissons', items: [
+        ['Eau minérale', 500, 'Bouteille d’eau fraîche.'],
+        ['Coca-Cola', 1000, 'Boisson gazeuse fraîche.'],
+        ['Fanta', 1000, 'Boisson gazeuse fraîche.'],
+        ['Jus de bissap', 1000, 'Bissap maison, frais et légèrement sucré.'],
+        ['Jus de gingembre', 1000, 'Gingembre maison, frais et tonique.']
+      ]}
+    ];
+    let categoriesAdded = 0, productsAdded = 0;
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      for (const group of catalog) {
+        let category = db.prepare(
+          'SELECT id FROM categories WHERE restaurant_id=? AND lower(name)=lower(?)'
+        ).get(u.restaurant_id, group.category);
+        if (!category) {
+          const max = db.prepare(
+            'SELECT COALESCE(MAX(sort_order),-1) AS n FROM categories WHERE restaurant_id=?'
+          ).get(u.restaurant_id).n;
+          const result = db.prepare(
+            'INSERT INTO categories (restaurant_id,name,sort_order) VALUES(?,?,?)'
+          ).run(u.restaurant_id, group.category, Number(max) + 1);
+          category = { id: Number(result.lastInsertRowid) };
+          categoriesAdded++;
+        }
+        for (const [name, price, description] of group.items) {
+          const exists = db.prepare(
+            'SELECT id FROM products WHERE restaurant_id=? AND category_id=? AND lower(name)=lower(?)'
+          ).get(u.restaurant_id, category.id, name);
+          if (exists) continue;
+          db.prepare(
+            'INSERT INTO products (restaurant_id,category_id,name,description,price,available) VALUES(?,?,?,?,?,1)'
+          ).run(u.restaurant_id, category.id, name, description, price);
+          productsAdded++;
+        }
+      }
+      db.exec('COMMIT');
+      return send(res, 200, { ok: true, categoriesAdded, productsAdded, totalCategories: catalog.length });
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
   /* ---------- CATEGORIES ---------- */
 
   if (
