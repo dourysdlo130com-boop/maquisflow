@@ -510,3 +510,29 @@ body:has(.nav) h2{font:600 25px 'DM Serif Display',Georgia,serif}
 @media(max-width:1050px){.admin-app .sidebar{width:230px}.admin-app .admin-main{margin-left:230px}.admin-app .admin-content{padding-left:25px;padding-right:25px}}
 @media(max-width:760px){.admin-app .sidebar{width:auto;padding:14px 16px 12px}.admin-app .admin-main{margin-left:0}.admin-app .admin-header{position:relative;height:66px;padding:0 17px}.admin-app .admin-content{padding:25px 16px 48px}.admin-app .page-heading{align-items:flex-start}.admin-app .page-heading h1{font-size:36px}.admin-app .metric-card{min-height:132px;padding:18px}.admin-app .metric-card>strong{font-size:31px}.admin-app .panel{padding:18px}.admin-app .panel-heading h2{font-size:21px}}
 @media(max-width:520px){.admin-app .admin-content{padding-left:13px;padding-right:13px}.admin-app .stats-grid{gap:10px}.admin-app .metric-card{border-radius:15px}.admin-app .page-heading .btn{width:100%}.admin-app .product-row{padding:15px 2px}.admin-app .qr-frame{width:210px;height:210px}}
+
+
+/* Dashboard data storytelling */
+.admin-app .dashboard-grid-premium{grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);align-items:stretch;gap:18px}
+.admin-app .dashboard-grid-premium .panel{min-width:0;display:flex;flex-direction:column}
+.admin-app .dashboard-grid-premium .sales-panel{grid-row:span 2}
+.admin-app .panel-subtitle{margin:5px 0 0;color:#92968c;font-size:10px}
+.admin-app .sales-chart{padding-top:8px}
+.admin-app .sales-chart-total{display:flex;flex-direction:column;gap:7px;margin:8px 0 22px}
+.admin-app .sales-chart-total span{font-size:10px;color:#81877c}
+.admin-app .sales-chart-total b{font:400 27px 'DM Serif Display',Georgia,serif;color:#294b39}
+.admin-app .sales-bars{height:210px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:end;border-bottom:1px solid #eee8de;padding:0 3px}
+.admin-app .sales-bar-column{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;min-width:0}
+.admin-app .sales-bar-track{height:170px;width:min(100%,30px);display:flex;align-items:flex-end;overflow:hidden;border-radius:9px 9px 4px 4px;background:#f3f0e8}
+.admin-app .sales-bar-fill{display:block;width:100%;min-height:2px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#d9c08f,#a88b59);transition:height .35s ease}
+.admin-app .sales-bar-column small{font-size:9px;color:#92968c}
+.admin-app .dashboard-empty{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:22px 0 12px}
+.admin-app .dashboard-empty>span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#f3ecdf;color:#a48756;font-size:17px}
+.admin-app .dashboard-empty>b{font:400 17px 'DM Serif Display',Georgia,serif;color:#2a4031}
+.admin-app .dashboard-empty p{max-width:290px;margin:0;color:#899087;font-size:10px;line-height:1.8}
+.admin-app .empty-cta,.admin-app .panel-footer-action{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto;padding:14px 0 0;border:0;border-top:1px solid #f0ece4;background:transparent;color:#8b7045;font:800 10px 'Manrope',sans-serif;text-align:left;cursor:pointer}
+.admin-app .empty-cta{width:auto;margin-top:9px;padding:9px 12px;border:1px solid #e5dccb;border-radius:9px}
+.admin-app .panel-footer-action span{font-size:15px}
+.admin-app .recent-panel .recent-list{min-height:180px}
+@media(max-width:1050px){.admin-app .dashboard-grid-premium{grid-template-columns:1fr 1fr}.admin-app .dashboard-grid-premium .sales-panel{grid-column:1/-1;grid-row:auto}}
+@media(max-width:760px){.admin-app .dashboard-grid-premium{grid-template-columns:1fr}.admin-app .dashboard-grid-premium .sales-panel{grid-column:auto}.admin-app .sales-bars{height:185px;gap:8px}.admin-app .sales-bar-track{height:145px;width:min(100%,27px)}.admin-app .sales-chart-total b{font-size:24px}}
