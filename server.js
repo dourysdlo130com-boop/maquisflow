@@ -978,7 +978,7 @@ async function api(req, res, url) {
       'month': {
         currentStart: "date('now','localtime','start of month')",
         previousStart: "date('now','localtime','start of month','-1 month')",
-        previousEnd: "date('now','localtime','start of month')"
+        previousEnd: "min(date('now','localtime','start of month'),date('now','localtime','start of month','-1 month','+' || CAST(strftime('%d','now','localtime') AS INTEGER) || ' days'))"
       }
     };
     const range = ranges[period];
