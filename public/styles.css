@@ -713,3 +713,42 @@ h1,h2,h3,h4,h5,h6,
 p,.muted,.eyebrow,.small,label,th,td,.btn,.nav button{
   font-family:var(--mf-font)!important;
 }
+
+
+/* Sales chart — richer analytics, clearer scale and responsive details */
+.admin-app .sales-panel{overflow:hidden}
+.admin-app .sales-summary{margin:16px 0 14px;align-items:center}
+.admin-app .sales-summary strong{font-family:var(--mf-font)!important;font-size:clamp(25px,3vw,34px);font-weight:800;letter-spacing:-.05em}
+.admin-app .sales-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 12px}
+.admin-app .sales-insights>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px 12px;background:#f7f4ed;border:1px solid #eee8dc;border-radius:12px}
+.admin-app .sales-insights span{font-size:9px;color:#858b80;font-weight:700}
+.admin-app .sales-insights b{font-size:12px;color:#263b2e;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-app .sales-insights small{font-size:9px;color:#96998f}
+.admin-app .sales-chart-visual{height:250px;overflow:hidden}
+.admin-app .chart-y-label{fill:#9a9c93;font:10px var(--mf-font),sans-serif}
+.admin-app .chart-grid-line{stroke:#e9e4da;stroke-width:1;stroke-dasharray:2 5}
+.admin-app .chart-guide{stroke:#c6b18a;stroke-width:1;stroke-dasharray:3 4;opacity:0}
+.admin-app .chart-mark{cursor:crosshair}
+.admin-app .chart-mark:hover .chart-guide{opacity:.8}
+.admin-app .chart-point-halo{fill:#c8a66d;opacity:0;transition:opacity .18s}
+.admin-app .chart-mark:hover .chart-point-halo{opacity:.18}
+.admin-app .chart-point{fill:#fffdf8;stroke:#a98751;stroke-width:2;transition:r .18s}
+.admin-app .chart-mark:hover .chart-point{stroke:#294b3b;stroke-width:3}
+.admin-app .chart-footnote{display:flex;justify-content:space-between;gap:12px;margin-top:-2px;color:#92968c;font-size:9px}
+.admin-app .chart-footnote span:first-child{display:flex;align-items:center;gap:6px}
+.admin-app .chart-footnote i{width:7px;height:7px;border-radius:50%;background:#b9955b;display:inline-block}
+.admin-app .chart-loading{height:220px;display:flex;align-items:center;justify-content:center;gap:9px;color:#899084;font-size:12px}
+.admin-app .chart-loading span{width:8px;height:8px;border-radius:50%;background:#b9955b;box-shadow:0 0 0 5px #b9955b20}
+@media(max-width:760px){
+ .admin-app .sales-insights{gap:6px}
+ .admin-app .sales-insights>div{padding:9px 8px}
+ .admin-app .sales-insights b{font-size:10px}
+ .admin-app .sales-chart-visual{height:220px}
+ .admin-app .chart-footnote{font-size:8px}
+}
+@media(max-width:420px){
+ .admin-app .sales-insights{grid-template-columns:1fr 1fr}
+ .admin-app .sales-insights>div:last-child{grid-column:1/-1}
+ .admin-app .sales-summary{gap:8px}
+ .admin-app .sales-comparison{align-items:flex-start}
+}
