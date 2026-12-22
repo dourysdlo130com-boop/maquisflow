@@ -368,3 +368,100 @@ body:has(.nav) h2{font:600 25px 'DM Serif Display',Georgia,serif}
 @media(max-width:950px){.next-hero{grid-template-columns:1fr;gap:45px;padding-top:65px}.next-hero-art{justify-self:center;width:min(100%,650px)}.next-intro-grid,.next-platform-head{grid-template-columns:1fr .8fr}.next-feature{padding:18px}.next-manifesto{gap:5vw}.next-manifesto-visual{height:350px}}
 @media(max-width:700px){.next-nav{height:70px;padding:0 18px}.next-toggle{display:block;margin-left:auto}.next-nav nav{display:none;position:absolute;top:70px;left:0;right:0;background:#171c18;padding:20px 22px 24px;flex-direction:column;align-items:flex-start;border-top:1px solid #ffffff20}.next-open .next-nav nav{display:flex}.next-nav-cta{padding:11px 12px;font-size:9px}.next-hero{padding:55px 20px 75px;min-height:0}.next-hero h1{font-size:clamp(48px,12vw,65px)}.next-overline{margin-top:32px}.next-lead{font-size:12px}.next-proof{margin-top:36px;font-size:7px}.next-hero-art{height:390px}.next-photo,.next-photo-grain{inset:0 14px 18px 20px}.next-photo-caption{left:43px;bottom:48px}.next-photo-caption b{font-size:22px}.next-float-order{right:-4px;top:70px}.next-float-menu{left:-5px;bottom:90px}.next-hero-bottom{left:20px;right:20px;font-size:6px}.next-strip{font-size:7px;gap:10px;padding:15px}.next-intro,.next-steps{padding:70px 21px}.next-intro-grid,.next-platform-head{grid-template-columns:1fr;gap:22px}.next-intro h2,.next-platform h2,.next-manifesto h2,.next-steps h2,.next-cta h2{font-size:47px}.next-platform{padding:70px 20px}.next-feature-grid{grid-template-columns:1fr}.next-feature{min-height:470px;padding:22px}.next-manifesto{grid-template-columns:1fr;padding:70px 21px;gap:38px}.next-manifesto-visual{height:300px}.next-monogram{font-size:150px}.next-orbit{width:220px;height:220px}.next-orbit-two{width:285px;height:285px}.next-steps-head{display:block}.next-steps-head>p{margin-top:18px}.next-step-grid{grid-template-columns:1fr}.next-step-grid article{min-height:0}.next-cta{padding:58px 22px;align-items:flex-start;flex-direction:column;min-height:0}.next-cta-mark{font-size:230px;right:0;bottom:-70px}.next-footer{padding:24px 20px;flex-wrap:wrap}.next-footer>span{order:3;width:100%}}
 @media(prefers-reduced-motion:no-preference){.next-feature{transition:transform .25s,box-shadow .25s}.next-feature:hover{transform:translateY(-5px);box-shadow:0 18px 40px #211d1718}.next-text-link:hover,.next-inline-link:hover{color:#df9274}}
+
+
+/* MAQUISFLOW — espace restaurant, harmonisation premium */
+.admin-app{font-family:'Manrope',system-ui,sans-serif;background:#f3f0e8;color:#202b24;letter-spacing:0}
+.admin-app button,.admin-app input,.admin-app select,.admin-app textarea{font-family:'Manrope',system-ui,sans-serif}
+.admin-app h1,.admin-app h2,.admin-app h3,.admin-app .header-restaurant{font-family:'DM Serif Display',Georgia,serif;letter-spacing:-.025em}
+.admin-app .sidebar{background:linear-gradient(165deg,#193126 0%,#14251d 58%,#101d17 100%);border-right:1px solid #ffffff12;box-shadow:8px 0 35px #14251d0b}
+.admin-app .brand-mark{font-family:'DM Serif Display',Georgia,serif;border-radius:12px;background:#ffffff08}
+.admin-app .side-label{font-size:9px;color:#aeb9ac;letter-spacing:.19em}
+.admin-app .side-nav button{min-height:48px;border-radius:12px;font-size:12px;letter-spacing:0}
+.admin-app .side-nav button.active{background:#d4b77f;color:#1b2a20;border-color:#d4b77f;box-shadow:0 8px 22px #0b171022}
+.admin-app .side-nav button.active i{color:#1b2a20}
+.admin-app .side-count{background:#f1e3c6;color:#24372b}
+.admin-app .support-card{background:#ffffff09;border-color:#ffffff20;border-radius:15px}
+.admin-app .support-card b{font-family:'DM Serif Display',Georgia,serif;font-size:16px;font-weight:400}
+.admin-app .side-logout{border-radius:11px;transition:background .2s,border-color .2s}
+.admin-app .side-logout:hover{background:#ffffff10;border-color:#d4b77f}
+.admin-app .admin-header{height:86px;background:#fbfaf6;border-bottom:1px solid #e7e1d6}
+.admin-app .header-restaurant{font-size:20px;font-weight:400;color:#20372a}
+.admin-app .admin-content{max-width:1500px;padding-top:42px}
+.admin-app .eyebrow{font-family:'Manrope',sans-serif;font-size:9px;letter-spacing:.18em;font-weight:800;color:#9b7b4c}
+.admin-app .page-heading{margin-bottom:30px}
+.admin-app .page-heading h1{font-size:clamp(34px,3.4vw,46px);font-weight:400;color:#1c2c22;margin:10px 0 8px}
+.admin-app .page-heading p{font-size:13px;color:#778176;line-height:1.8}
+.admin-app .btn{min-height:42px;border-radius:11px;padding:11px 16px;font-size:11px;font-weight:800;letter-spacing:.01em;box-shadow:none;transition:transform .18s,box-shadow .18s,background .18s}
+.admin-app .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px #17291d15}
+.admin-app .btn.gold{background:#d4b77f;color:#1d2b22}
+.admin-app .btn.dark,.admin-app .btn.green{background:#203c2d;color:#fff}
+.admin-app .btn.outline{background:#fffdf8;border:1px solid #ded7c9;color:#34463a}
+.admin-app .btn.danger{background:#f8ece7;border:1px solid #efd9d0;color:#98513f}
+.admin-app .stats-grid{gap:16px;margin-bottom:18px}
+.admin-app .metric-card,.admin-app .panel,.admin-app .table-card{background:#fffdf8;border:1px solid #e8e1d5;border-radius:17px;box-shadow:0 10px 32px #26362908}
+.admin-app .metric-card{position:relative;overflow:hidden;min-height:148px;padding:21px 22px}
+.admin-app .metric-card:after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#c9aa70}
+.admin-app .metric-top{font-size:11px;font-weight:700;color:#788176}
+.admin-app .metric-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#f3ecdf;color:#9c7947;font-size:15px}
+.admin-app .metric-card>strong{font-family:'DM Serif Display',Georgia,serif;font-size:34px;font-weight:400;letter-spacing:-.02em;color:#294b39;margin:17px 0 5px}
+.admin-app .metric-note{font-size:10px;color:#92968c}
+.admin-app .dashboard-grid{gap:17px}
+.admin-app .panel{padding:23px;margin-bottom:18px}
+.admin-app .panel-heading{margin-bottom:19px}
+.admin-app .panel-heading h2{font-size:22px;font-weight:400;color:#24372b;margin:6px 0}
+.admin-app .panel-tag{background:#f3eee4;border:1px solid #e9e0d1;color:#88734f;border-radius:30px;padding:7px 11px;font-size:9px;font-weight:800;letter-spacing:.04em}
+.admin-app .rank-row,.admin-app .recent-row{padding:15px 0;border-bottom:1px solid #f0ece4}
+.admin-app .rank-number{font-family:'DM Serif Display',Georgia,serif;font-size:20px;font-weight:400;color:#b28d55}
+.admin-app .rank-info b,.admin-app .recent-row b{font-size:12px;color:#2d3d32}
+.admin-app .rank-info small,.admin-app .recent-row small{font-size:10px;color:#899087}
+.admin-app .text-action{font-family:'Manrope',sans-serif;color:#8b7045;font-size:10px;font-weight:800}
+.admin-app .orders-toolbar{gap:10px;margin-bottom:18px}
+.admin-app .orders-toolbar input,.admin-app .orders-toolbar select{min-height:44px;border:1px solid #e4ddd1;border-radius:11px;background:#fffefa;padding:0 14px;color:#2c3d32;font-size:11px}
+.admin-app .orders-toolbar input:focus,.admin-app .orders-toolbar select:focus{outline:none;border-color:#c5a36b;box-shadow:0 0 0 4px #c5a36b20}
+.admin-app .table-wrap{border:1px solid #eee8de;border-radius:13px}
+.admin-app .table{min-width:790px;border-collapse:separate;border-spacing:0;font-size:11px}
+.admin-app .table th{background:#f7f4ed;color:#817d70;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:14px 13px;border-bottom:1px solid #eae3d8}
+.admin-app .table td{padding:14px 13px;color:#455247;border-bottom:1px solid #f0ece4;line-height:1.6}
+.admin-app .table tbody tr:last-child td{border-bottom:0}
+.admin-app .table tbody tr:hover td{background:#fcfaf5}
+.admin-app .table td b{color:#293b30}
+.admin-app .pill{border-radius:30px;padding:6px 9px;font-size:9px;font-weight:800}
+.admin-app .pill.new{background:#f7edd9;color:#86652f}
+.admin-app .pill.preparing{background:#e8eee7;color:#42664b}
+.admin-app .pill.done{background:#e5eee6;color:#3f6a49}
+.admin-app .pill.cancelled{background:#f7e9e4;color:#98513f}
+.admin-app .order-actions{display:flex;gap:6px;flex-wrap:wrap;min-width:140px}
+.admin-app .order-actions .btn{min-height:32px;padding:7px 9px;font-size:9px}
+.admin-app .category-panel{background:linear-gradient(145deg,#fffdf8,#f8f4eb)}
+.admin-app .category-form{display:flex;gap:9px;align-items:center;max-width:680px}
+.admin-app .category-form input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid #e4ddd1;border-radius:11px;background:#fffefa;color:#26372b;font-size:11px;outline:none}
+.admin-app .category-form input:focus{border-color:#c5a36b;box-shadow:0 0 0 4px #c5a36b20}
+.admin-app .category-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.admin-app .category-chip{display:inline-flex;align-items:center;padding:8px 12px;border-radius:30px;background:#eaf0e9;border:1px solid #dce7dc;color:#3c5b43;font-size:10px;font-weight:800}
+.admin-app .product-row{display:grid;grid-template-columns:36px minmax(130px,1fr) auto auto auto;gap:13px;align-items:center;padding:17px 2px;border-bottom:1px solid #eee9df}
+.admin-app .product-row:last-child{border-bottom:0}
+.admin-app .product-symbol{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#f2ecdf;color:#9c7947}
+.admin-app .product-main{min-width:0;display:grid;gap:5px}
+.admin-app .product-main b{font-size:12px;color:#2b3b30}
+.admin-app .product-main small{font-size:10px;color:#899087;line-height:1.5}
+.admin-app .product-price{font-size:11px;font-weight:800;color:#36543e;white-space:nowrap}
+.admin-app .availability{font-size:9px;font-weight:800;white-space:nowrap}
+.admin-app .is-on{color:#477b55}.admin-app .is-off{color:#a15d4d}
+.admin-app .product-actions{gap:6px;align-items:center;flex-wrap:wrap}
+.admin-app .product-actions .btn{min-height:33px;padding:7px 9px;font-size:9px}
+.admin-app .icon-btn{border:1px solid #f0ded7;background:#fbefeb;color:#98513f;border-radius:9px;padding:7px 10px}
+.admin-app .tables-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.admin-app .table-card{padding:21px}
+.admin-app .table-card h3{font-size:24px;font-weight:400;color:#26392d}
+.admin-app .qr-frame{border-radius:15px;border-color:#e9e1d4;background:#fff}
+.admin-app .qr-link{background:#f6f2e9;border-color:#e9e1d4;border-radius:10px}
+.admin-app .toast{background:#1b3024;color:#fff;border:1px solid #ffffff22;border-radius:12px;font-size:11px}
+.admin-app .product-modal{background:#fffdf8;border:1px solid #e5dac5;border-radius:19px}
+.admin-app .product-modal label{font-size:11px}
+.admin-app .product-modal input,.admin-app .product-modal select,.admin-app .product-modal textarea{border-radius:11px;background:#fff}
+.admin-app button:focus-visible,.admin-app a:focus-visible,.admin-app input:focus-visible,.admin-app select:focus-visible{outline:3px solid #c8a76e88;outline-offset:2px}
+@media(max-width:1050px){.admin-app .product-row{grid-template-columns:34px minmax(110px,1fr) auto auto}.admin-app .product-actions{grid-column:2/-1}.admin-app .tables-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.admin-app .sidebar{position:relative;width:auto;inset:auto;padding:15px 17px 12px}.admin-app .side-label,.admin-app .sidebar-bottom{display:none}.admin-app .side-brand{font-size:12px}.admin-app .side-brand .brand-mark{width:35px;height:35px}.admin-app .side-nav{display:flex;overflow-x:auto;margin-top:13px;padding-bottom:3px;scrollbar-width:thin}.admin-app .side-nav button{flex:0 0 auto;min-height:40px;padding:9px 12px;font-size:10px}.admin-app .admin-main{margin-left:0}.admin-app .admin-header{height:68px;padding:0 18px}.admin-app .admin-content{padding:27px 16px 48px}.admin-app .page-heading{align-items:flex-start;flex-direction:column;gap:15px}.admin-app .page-heading h1{font-size:36px}.admin-app .dashboard-grid{grid-template-columns:1fr}.admin-app .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-app .tables-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-app .panel{padding:18px}.admin-app .orders-toolbar input{min-width:100%}.admin-app .table-wrap{overflow-x:auto}.admin-app .category-form{align-items:stretch}.admin-app .category-form .btn{white-space:nowrap}}
+@media(max-width:520px){.admin-app .stats-grid,.admin-app .tables-grid{grid-template-columns:1fr}.admin-app .metric-card{min-height:125px}.admin-app .product-row{grid-template-columns:34px minmax(0,1fr) auto;gap:10px}.admin-app .product-price{grid-column:2;grid-row:2}.admin-app .availability{grid-column:3;grid-row:1}.admin-app .product-actions{grid-column:1/-1;grid-row:3}.admin-app .category-form{flex-direction:column}.admin-app .category-form .btn{width:100%}.admin-app .header-right .small{display:none}.admin-app .page-heading h1{font-size:33px}}
+@media print{.admin-app .sidebar,.admin-app .admin-header,.admin-app .page-heading,.admin-app .toast{display:none!important}.admin-app .admin-main{margin:0}.admin-app .admin-content{padding:0}.admin-app #tables{display:block!important}.admin-app .tables-grid{grid-template-columns:repeat(2,1fr)}}
