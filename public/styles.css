@@ -562,3 +562,132 @@ body:has(.nav) h2{font:600 25px 'DM Serif Display',Georgia,serif}
 .admin-app .table-card{background:#fbfaf6;border-color:#e4ded2}
 .admin-app .qr-link{background:#f0ede5;border-color:#e4ded2}
 .admin-app .sales-bars{border-bottom-color:#e9e3d8}
+
+
+
+/* =========================================================
+   MAQUISFLOW COMPLETE DESIGN SYSTEM — unified product finish
+   ========================================================= */
+:root{
+ --bg:#f3f0e8;--paper:#fffdf8;--ink:#202b24;--muted:#737b72;
+ --gold:#c3a16b;--gold2:#e1c99b;--green:#294b3b;--deep:#17251f;
+ --line:#e6e0d5;--shadow:0 18px 48px rgba(27,39,31,.075);--radius:20px;
+}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font-family:'Manrope',system-ui,sans-serif}
+::selection{background:#d9c59f;color:#1b2a21}
+.btn{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{box-shadow:0 8px 22px rgba(35,52,41,.12)}
+.btn.gold{background:linear-gradient(135deg,#d4b77f,#b8955c);color:#20271f}
+.btn.dark{background:var(--deep);color:#fff}
+.btn.green{background:var(--green);color:#fff}
+
+/* Public brand and editorial landing */
+.mf-next{background:#f3f0e8;color:#202b24}
+.mf-next .next-nav{background:rgba(23,37,31,.97);border-bottom:1px solid rgba(225,201,155,.15)}
+.mf-next .next-brand,.mf-next .next-nav nav a{color:#f8f5ee}
+.mf-next .next-brand>span:last-child>span{color:#d8bb84}
+.mf-next .next-nav-cta{background:#d1b27b;color:#1c2a21;border-radius:999px}
+.mf-next .next-hero{background:#17251f;color:#f8f5ee}
+.mf-next .next-hero h1,.mf-next .next-intro h2,.mf-next .next-platform h2,.mf-next .next-manifesto h2,.mf-next .next-steps h2{letter-spacing:-.045em}
+.mf-next .next-hero h1 em,.mf-next .next-intro h2 em,.mf-next .next-platform h2 em,.mf-next .next-manifesto h2 em,.mf-next .next-steps h2 em{color:#d5b77f}
+.mf-next .next-eyebrow{color:#c8a66d}
+.mf-next .next-button-primary{background:#d1b27b;color:#1d2b22;border-radius:999px}
+.mf-next .next-strip{background:#d1b27b;color:#202b24}
+.mf-next .next-platform{background:#eae5da}
+.mf-next .next-feature{border-color:#e2d9c9;box-shadow:0 18px 44px rgba(30,43,34,.06)}
+.mf-next .next-feature-top{color:#967849}
+.mf-next .next-manifesto{background:#17251f;color:#f7f3e9}
+.mf-next .next-manifesto h2 em{color:#d5b77f}
+.mf-next .next-cta{background:#294b3b;color:#fff}
+
+/* Secure login: same forest / champagne / ivory identity */
+.mf-login-page{background:#f3f0e8}
+.mf-login-story{background:radial-gradient(circle at 80% 18%,#385443 0,#20382c 38%,#17251f 76%);color:#f8f5ee}
+.mf-login-story:after{border-color:rgba(211,180,121,.2)}
+.mf-login-symbol,.mf-login-card-mark{background:linear-gradient(145deg,#d8bd88,#ad8954);color:#1c2a21}
+.mf-login-brand em,.mf-login-message h1 em{color:#d7bb83}
+.mf-login-kicker,.mf-login-eyebrow{color:#a98a58}
+.mf-login-panel{background:#f8f6f0}
+.mf-login-card{background:#fffdf8;border:1px solid #e8e0d2;box-shadow:0 24px 65px rgba(28,42,33,.09);border-radius:24px}
+.mf-login-input-wrap{border-radius:12px;border-color:#e4ddcf;background:#fbfaf6}
+.mf-login-input-wrap:focus-within{border-color:#b9955b;box-shadow:0 0 0 3px rgba(185,149,91,.12)}
+.mf-login-submit{background:#17251f;border-radius:12px}
+.mf-login-submit:hover{background:#294b3b}
+
+/* Customer menu: warmer, clearer and mobile-first */
+body:has(.menu){background:#eae5da}
+.menu{background:#fffdf8;box-shadow:0 20px 65px rgba(23,37,31,.09)}
+.menu-head{background:radial-gradient(circle at 90% 0,#385443 0,#20382c 42%,#17251f 100%);color:#fff}
+.menu-head:after{border-color:rgba(225,201,155,.2)}
+.menu-head .brand span{color:#d9bd87}
+.menu-head h1{letter-spacing:-.035em}
+.menu .wrap{padding-top:30px}
+.menu .search{border-radius:14px;background:#f7f4ed;border-color:#e5dfd3}
+.menu .search:focus{outline:0;box-shadow:0 0 0 3px rgba(185,149,91,.13)}
+.menu .cat h2{color:#294b3b}
+.menu .dish{padding:20px 0;border-bottom-color:#ece7de}
+.menu .dish .price{color:#876b3d}
+.menu .cartbar{background:#17251f;border:1px solid rgba(215,187,131,.2);box-shadow:0 14px 36px rgba(23,37,31,.22)}
+.menu .cartbar .btn{background:#d1b27b;color:#1c2a21}
+
+/* Restaurant workspace: consistent hierarchy and calmer surfaces */
+.admin-app{background:#f1eee6;color:#202b24}
+.admin-app .sidebar{background:#17251f}
+.admin-app .side-brand{letter-spacing:.04em}
+.admin-app .admin-header{background:rgba(255,253,248,.94);backdrop-filter:blur(14px)}
+.admin-app .admin-content{max-width:1500px}
+.admin-app .page-heading h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-.035em}
+.admin-app .eyebrow{letter-spacing:.18em}
+.admin-app .stats-grid{gap:16px}
+.admin-app .metric-card{border:1px solid #e7e0d4;border-radius:18px;box-shadow:0 10px 30px rgba(27,39,31,.035);transition:transform .2s,box-shadow .2s}
+.admin-app .metric-card:hover{transform:translateY(-3px);box-shadow:0 16px 35px rgba(27,39,31,.08)}
+.admin-app .metric-top{color:#778075}
+.admin-app .metric-card>strong{font-family:'DM Serif Display',Georgia,serif;font-size:34px;font-weight:400;letter-spacing:-.03em}
+.admin-app .panel{border:1px solid #e7e0d4;border-radius:20px;box-shadow:0 12px 34px rgba(27,39,31,.04)}
+.admin-app .panel-heading h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.admin-app .panel-tag{border-radius:999px}
+.admin-app .btn{border-radius:11px}
+.admin-app .side-nav button{border-radius:11px}
+.admin-app .side-nav button.active{background:#d1b27b;color:#1d2a22}
+.admin-app .sales-panel{min-height:390px}
+.admin-app .sales-heading{align-items:flex-start;gap:16px;flex-wrap:wrap}
+.admin-app .period-switch{display:flex;gap:4px;padding:4px;background:#f0ece3;border:1px solid #e6dfd2;border-radius:999px}
+.admin-app .period-switch button{border:0;background:transparent;color:#737b72;border-radius:999px;padding:8px 12px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.2s}
+.admin-app .period-switch button.active{background:#17251f;color:#f8f5ee;box-shadow:0 3px 10px rgba(23,37,31,.14)}
+.admin-app .sales-summary{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:18px 0 10px}
+.admin-app .sales-summary>div:first-child{display:flex;flex-direction:column;gap:7px}
+.admin-app .sales-summary span{font-size:11px;color:#858b80}
+.admin-app .sales-summary strong{font:400 30px 'DM Serif Display',Georgia,serif;color:#294b3b;letter-spacing:-.03em}
+.admin-app .sales-comparison{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.admin-app .sales-comparison>span{font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;background:#edf2e9;color:#476c4c}
+.admin-app .sales-comparison.down>span{background:#f8ece8;color:#a45d4b}
+.admin-app .sales-comparison.flat>span{background:#f0ece3;color:#777b73}
+.admin-app .sales-comparison small{font-size:9px;color:#92968c}
+.admin-app .sales-chart-visual{height:230px;width:100%;overflow:hidden}
+.admin-app .sales-chart-visual svg{width:100%;height:100%;overflow:visible}
+.admin-app .chart-grid-line{stroke:#eae5dc;stroke-width:1;stroke-dasharray:3 5}
+.admin-app .sales-line{fill:none;stroke:#b9955b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 4px rgba(185,149,91,.14))}
+.admin-app .chart-point{fill:#fffdf8;stroke:#a98751;stroke-width:2;cursor:help}
+.admin-app .chart-axis-label{fill:#96998f;font:10px Manrope,sans-serif}
+.admin-app .sales-chart{padding-top:2px}
+.admin-app .dashboard-grid-premium{gap:18px}
+.admin-app .ranking-list,.admin-app .recent-list{flex:1}
+.admin-app .rank-row,.admin-app .recent-row{padding:14px 0;border-bottom:1px solid #eee9df}
+.admin-app .rank-info b,.admin-app .recent-row b{color:#27392e}
+.admin-app .orders-toolbar input,.admin-app .orders-toolbar select,.admin-app .category-form input{border:1px solid #e3dccf;border-radius:11px;background:#fffdf8;padding:12px 14px}
+.admin-app .table{font-size:12px}
+.admin-app .table th{color:#81877d;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.admin-app .table td{border-color:#eee9df}
+.admin-app .product-row{border-bottom:1px solid #eee9df}
+.admin-app .table-card{border-radius:18px;box-shadow:0 10px 28px rgba(27,39,31,.04)}
+.admin-app .qr-frame{border-radius:16px;background:#fff}
+.admin-app .toast{border-radius:12px;background:#17251f;box-shadow:0 14px 35px rgba(23,37,31,.2)}
+@media(max-width:760px){
+ .admin-app .sales-summary{align-items:flex-start;flex-direction:column}
+ .admin-app .sales-comparison{align-items:flex-start}
+ .admin-app .sales-chart-visual{height:205px}
+ .admin-app .period-switch{width:100%;justify-content:space-between}
+ .admin-app .period-switch button{flex:1;padding:9px 6px}
+ .mf-login-shell{grid-template-columns:1fr}
+}
