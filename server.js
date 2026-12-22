@@ -1008,14 +1008,28 @@ async function api(req, res, url) {
     const top =
       db.prepare(
         `SELECT
-           product_name,
-           SUM(quantity) AS qty
+           oi.product_name,
+           SUM(oi.quantity) AS qty
          FROM order_items oi
          JOIN orders o ON o.id=oi.order_id
-         WHERE o.restaurant_id=? AND o.status!='cancelled'
-         GROUP BY product_name
+         WHERE o.restaurant_id=?
+           AND o.status!='cancelled'
+           AND date(o.created_at,'localtime')=date('now','localtime')
+         GROUP BY oi.product_name
          ORDER BY qty DESC
          LIMIT 5`
+      ).all(rid);
+
+    const salesWeek =
+      db.prepare(
+        `SELECT
+           date(created_at,'localtime') AS day,
+           COALESCE(SUM(CASE WHEN status!='cancelled' THEN total ELSE 0 END),0) AS revenue
+         FROM orders
+         WHERE restaurant_id=?
+           AND date(created_at,'localtime') >= date('now','localtime','-6 days')
+         GROUP BY date(created_at,'localtime')
+         ORDER BY day`
       ).all(rid);
 
     const recent =
@@ -1046,6 +1060,7 @@ async function api(req, res, url) {
       active,
       avg,
       top,
+      salesWeek,
       recent
     });
   }
