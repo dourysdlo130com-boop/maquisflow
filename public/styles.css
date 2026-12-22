@@ -465,3 +465,48 @@ body:has(.nav) h2{font:600 25px 'DM Serif Display',Georgia,serif}
 @media(max-width:760px){.admin-app .sidebar{position:relative;width:auto;inset:auto;padding:15px 17px 12px}.admin-app .side-label,.admin-app .sidebar-bottom{display:none}.admin-app .side-brand{font-size:12px}.admin-app .side-brand .brand-mark{width:35px;height:35px}.admin-app .side-nav{display:flex;overflow-x:auto;margin-top:13px;padding-bottom:3px;scrollbar-width:thin}.admin-app .side-nav button{flex:0 0 auto;min-height:40px;padding:9px 12px;font-size:10px}.admin-app .admin-main{margin-left:0}.admin-app .admin-header{height:68px;padding:0 18px}.admin-app .admin-content{padding:27px 16px 48px}.admin-app .page-heading{align-items:flex-start;flex-direction:column;gap:15px}.admin-app .page-heading h1{font-size:36px}.admin-app .dashboard-grid{grid-template-columns:1fr}.admin-app .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-app .tables-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-app .panel{padding:18px}.admin-app .orders-toolbar input{min-width:100%}.admin-app .table-wrap{overflow-x:auto}.admin-app .category-form{align-items:stretch}.admin-app .category-form .btn{white-space:nowrap}}
 @media(max-width:520px){.admin-app .stats-grid,.admin-app .tables-grid{grid-template-columns:1fr}.admin-app .metric-card{min-height:125px}.admin-app .product-row{grid-template-columns:34px minmax(0,1fr) auto;gap:10px}.admin-app .product-price{grid-column:2;grid-row:2}.admin-app .availability{grid-column:3;grid-row:1}.admin-app .product-actions{grid-column:1/-1;grid-row:3}.admin-app .category-form{flex-direction:column}.admin-app .category-form .btn{width:100%}.admin-app .header-right .small{display:none}.admin-app .page-heading h1{font-size:33px}}
 @media print{.admin-app .sidebar,.admin-app .admin-header,.admin-app .page-heading,.admin-app .toast{display:none!important}.admin-app .admin-main{margin:0}.admin-app .admin-content{padding:0}.admin-app #tables{display:block!important}.admin-app .tables-grid{grid-template-columns:repeat(2,1fr)}}
+
+
+/* MAQUISFLOW RESTAURANT WORKSPACE — premium pass */
+.admin-app{background:#f4f1e9;color:#1e3025}
+.admin-app .sidebar{width:258px;padding:28px 18px 20px;background:#14271e;box-shadow:12px 0 36px #14271e12}
+.admin-app .side-brand{gap:11px;letter-spacing:.15em}
+.admin-app .brand-mark{width:44px;height:44px;border:1px solid #c8a96f;background:linear-gradient(145deg,#233e2e,#14271e);box-shadow:inset 0 0 0 4px #ffffff08}
+.admin-app .side-label{margin-top:46px;padding-left:10px}
+.admin-app .side-nav{gap:8px}
+.admin-app .side-nav button{min-height:48px;padding:0 14px;border-radius:13px;color:#c4cec4;transition:background .2s,color .2s,transform .2s}
+.admin-app .side-nav button:hover{background:#ffffff0c;transform:translateX(2px)}
+.admin-app .side-nav button.active{background:#d7bd8d;color:#1a2c20;border-color:#d7bd8d;box-shadow:0 9px 24px #070f0b40}
+.admin-app .admin-main{margin-left:258px}
+.admin-app .admin-header{position:sticky;top:0;z-index:10;height:78px;padding:0 clamp(24px,4vw,62px);background:#fbfaf6ed;backdrop-filter:blur(14px);box-shadow:0 1px 0 #e7e1d6}
+.admin-app .header-restaurant{font-size:21px}
+.admin-app .avatar{width:38px;height:38px;border:1px solid #ddcfb1;background:#efe6d5;color:#294331}
+.admin-app .admin-content{max-width:1540px;padding:42px clamp(24px,4vw,62px) 76px}
+.admin-app .page-heading{align-items:center;margin-bottom:32px}
+.admin-app .page-heading h1{font-size:clamp(36px,3.6vw,48px);line-height:1.06}
+.admin-app .page-heading p{max-width:560px}
+.admin-app .metric-card{min-height:154px;padding:23px 24px;border-radius:18px;transition:transform .2s,box-shadow .2s}
+.admin-app .metric-card:hover{transform:translateY(-3px);box-shadow:0 16px 38px #26362912}
+.admin-app .metric-card>strong{font-size:38px}
+.admin-app .panel{border-radius:18px;padding:25px}
+.admin-app .panel-heading h2{font-size:24px}
+.admin-app .ranking-list,.admin-app .recent-list{min-height:180px}
+.admin-app .rank-row,.admin-app .recent-row{min-height:58px}
+.admin-app .orders-toolbar{display:flex;align-items:center;flex-wrap:wrap}
+.admin-app .orders-toolbar input{flex:1 1 300px;min-width:220px}
+.admin-app .orders-toolbar select{flex:0 1 210px}
+.admin-app .table-wrap{border-radius:14px}
+.admin-app .product-row{padding:19px 4px;transition:background .18s}
+.admin-app .product-row:hover{background:#fbf8f0}
+.admin-app .product-symbol{width:38px;height:38px;border-radius:12px;font-size:16px}
+.admin-app .product-main b{font-size:13px}
+.admin-app .product-price{font-size:12px}
+.admin-app .category-chip{padding:9px 13px}
+.admin-app .table-card{border-radius:18px;transition:transform .2s,box-shadow .2s}
+.admin-app .table-card:hover{transform:translateY(-3px);box-shadow:0 16px 38px #26362912}
+.admin-app .qr-frame{width:220px;height:220px}
+.admin-app .qr-code-image{width:190px;height:190px;object-fit:contain}
+.admin-app .empty-state{color:#858a80}
+@media(max-width:1050px){.admin-app .sidebar{width:230px}.admin-app .admin-main{margin-left:230px}.admin-app .admin-content{padding-left:25px;padding-right:25px}}
+@media(max-width:760px){.admin-app .sidebar{width:auto;padding:14px 16px 12px}.admin-app .admin-main{margin-left:0}.admin-app .admin-header{position:relative;height:66px;padding:0 17px}.admin-app .admin-content{padding:25px 16px 48px}.admin-app .page-heading{align-items:flex-start}.admin-app .page-heading h1{font-size:36px}.admin-app .metric-card{min-height:132px;padding:18px}.admin-app .metric-card>strong{font-size:31px}.admin-app .panel{padding:18px}.admin-app .panel-heading h2{font-size:21px}}
+@media(max-width:520px){.admin-app .admin-content{padding-left:13px;padding-right:13px}.admin-app .stats-grid{gap:10px}.admin-app .metric-card{border-radius:15px}.admin-app .page-heading .btn{width:100%}.admin-app .product-row{padding:15px 2px}.admin-app .qr-frame{width:210px;height:210px}}
