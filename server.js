@@ -139,8 +139,31 @@ CREATE TABLE IF NOT EXISTS order_payment_events (
    HELPERS
    ========================================================= */
 
-const hash = (p) =>
-  crypto.createHash('sha256').update(String(p)).digest('hex');
+// Nouveaux mots de passe : scrypt (sel unique + dérivation lente).
+// Compatibilité temporaire : les anciens SHA-256 sont migrés à la prochaine connexion.
+const hash = (password) => {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(String(password), salt, 64).toString('hex');
+  return `scrypt:${salt}:${derived}`;
+};
+
+function verifyPassword(password, stored) {
+  const value = String(stored || '');
+  if (value.startsWith('scrypt:')) {
+    const parts = value.split(':');
+    if (parts.length !== 3) return false;
+    const [, salt, expectedHex] = parts;
+    if (!/^[a-f0-9]{32}$/.test(salt) || !/^[a-f0-9]{128}$/.test(expectedHex)) return false;
+    const actual = crypto.scryptSync(String(password), salt, 64);
+    const expected = Buffer.from(expectedHex, 'hex');
+    return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
+  }
+  // Ancien format SHA-256 : vérification uniquement pour permettre la migration.
+  if (!/^[a-f0-9]{64}$/i.test(value)) return false;
+  const actual = crypto.createHash('sha256').update(String(password)).digest();
+  const expected = Buffer.from(value, 'hex');
+  return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
+}
 
 function money(n) {
   return `${Number(n).toLocaleString('fr-FR')} FCFA`;
@@ -436,6 +459,14 @@ CREATE INDEX IF NOT EXISTS idx_auth_sessions_expiry ON auth_sessions(expires_at)
 `);
 db.prepare('DELETE FROM auth_sessions WHERE expires_at <= ?').run(Date.now());
 
+const loginAttempts = new Map();
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, attempt] of loginAttempts) {
+    if (attempt.windowUntil <= now && attempt.blockedUntil <= now) loginAttempts.delete(key);
+  }
+}, 10 * 60 * 1000).unref();
+
 function createSession(userId) {
   const sid = crypto.randomBytes(32).toString('hex');
   const expiresAt = Date.now() + 7 * 86400000;
@@ -503,51 +534,51 @@ async function api(req, res, url) {
 
   /* ---------- LOGIN ---------- */
 
-  if (
-    req.method === 'POST' &&
-    url.pathname === '/api/login'
-  ) {
+  if (req.method === 'POST' && url.pathname === '/api/login') {
     try {
       const b = await readBody(req);
-
       const email = cleanText(b.email, 200).toLowerCase();
       const password = String(b.password || '');
 
-      if (!email || !password) {
-        return send(res, 400, {
-          error: 'Email et mot de passe requis'
-        });
+      if (!email || !password || password.length > 1024) {
+        return send(res, 400, { error: 'Email et mot de passe requis' });
       }
 
-      const user = db.prepare(
-        'SELECT * FROM users WHERE email=? AND password_hash=?'
-      ).get(
-        email,
-        hash(password)
-      );
+      // Limitation des tentatives par adresse IP et adresse e-mail.
+      const ip = cleanText(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown', 120).split(',')[0].trim();
+      const attemptKey = ip + ':' + email;
+      const now = Date.now();
+      const attempt = loginAttempts.get(attemptKey);
+      if (attempt && attempt.blockedUntil > now) {
+        const waitSeconds = Math.ceil((attempt.blockedUntil - now) / 1000);
+        return send(res, 429, { error: `Trop de tentatives. Réessayez dans ${waitSeconds} secondes.` }, { 'Retry-After': String(waitSeconds) });
+      }
 
-      if (!user) {
-        return send(res, 401, {
-          error: 'Email ou mot de passe incorrect'
-        });
+      const user = db.prepare('SELECT * FROM users WHERE email=?').get(email);
+      if (!user || !verifyPassword(password, user.password_hash)) {
+        const next = attempt && attempt.windowUntil > now
+          ? { count: attempt.count + 1, windowUntil: attempt.windowUntil, blockedUntil: 0 }
+          : { count: 1, windowUntil: now + 15 * 60 * 1000, blockedUntil: 0 };
+        if (next.count >= 5) next.blockedUntil = now + 15 * 60 * 1000;
+        loginAttempts.set(attemptKey, next);
+        return send(res, 401, { error: 'Email ou mot de passe incorrect' });
+      }
+
+      loginAttempts.delete(attemptKey);
+
+      // Migration transparente des anciens mots de passe SHA-256 vers scrypt.
+      if (!String(user.password_hash).startsWith('scrypt:')) {
+        db.prepare('UPDATE users SET password_hash=? WHERE id=?').run(hash(password), user.id);
       }
 
       const sid = createSession(user.id);
-
-      return send(
-        res,
-        200,
-        { ok: true },
-        {
-          'Set-Cookie':
-            `mf_session=${sid}; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800`
-        }
-      );
-
-    } catch (e) {
-      return send(res, 400, {
-        error: e.message
+      const secure = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
+      return send(res, 200, { ok: true }, {
+        'Set-Cookie': `mf_session=${sid}; HttpOnly; SameSite=Lax; Path=/; Max-Age=604800${secure}`
       });
+    } catch (e) {
+      console.error('Login error:', e.message);
+      return send(res, 400, { error: 'Impossible de traiter la connexion.' });
     }
   }
 
@@ -569,7 +600,7 @@ async function api(req, res, url) {
       { ok: true },
       {
         'Set-Cookie':
-          'mf_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0'
+          `mf_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}`
       }
     );
   }
@@ -1706,6 +1737,12 @@ const server =
   http.createServer(
     async (req, res) => {
       try {
+        // En-têtes de sécurité de base sur toutes les réponses.
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+        res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+        res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+
         const url =
           new URL(
             req.url,
