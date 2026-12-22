@@ -536,3 +536,29 @@ body:has(.nav) h2{font:600 25px 'DM Serif Display',Georgia,serif}
 .admin-app .recent-panel .recent-list{min-height:180px}
 @media(max-width:1050px){.admin-app .dashboard-grid-premium{grid-template-columns:1fr 1fr}.admin-app .dashboard-grid-premium .sales-panel{grid-column:1/-1;grid-row:auto}}
 @media(max-width:760px){.admin-app .dashboard-grid-premium{grid-template-columns:1fr}.admin-app .dashboard-grid-premium .sales-panel{grid-column:auto}.admin-app .sales-bars{height:185px;gap:8px}.admin-app .sales-bar-track{height:145px;width:min(100%,27px)}.admin-app .sales-chart-total b{font-size:24px}}
+
+
+/* Unified MaquisFlow identity — align restaurant workspace with the platform */
+.admin-app{background:#f4f0e8;color:#1d2822}
+.admin-app .sidebar{background:#17251f;border-right-color:#ffffff12}
+.admin-app .brand-mark{border-color:#c7a36a;background:linear-gradient(145deg,#263a30,#17251f);color:#dfc18c}
+.admin-app .side-nav button.active{background:#d1ad72;border-color:#d1ad72;color:#1d2822;box-shadow:0 8px 22px #0002}
+.admin-app .side-nav button.active i{color:#1d2822}
+.admin-app .admin-header{background:#fbf9f4;border-bottom-color:#e6e0d5}
+.admin-app .avatar{background:#e9dfcc;color:#435342;border-color:#ddcfb1}
+.admin-app .metric-card,.admin-app .panel{background:#fbfaf6;border-color:#e6e0d5}
+.admin-app .metric-card>strong{color:#284b3b}
+.admin-app .metric-icon,.admin-app .rank-number,.admin-app .rank-arrow{color:#b9955b}
+.admin-app .panel-tag{background:#f0eadf;color:#72684f}
+.admin-app .sales-chart-total b{color:#284b3b}
+.admin-app .sales-bar-track{background:#eee9df}
+.admin-app .sales-bar-fill{background:linear-gradient(180deg,#d1ad72,#a98248)}
+.admin-app .dashboard-empty>span{background:#f0eadf;color:#987443}
+.admin-app .dashboard-empty>b{color:#284b3b}
+.admin-app .empty-cta,.admin-app .panel-footer-action{color:#876b3d;border-top-color:#e9e3d8}
+.admin-app .empty-cta{border:1px solid #dfd3bf}
+.admin-app .text-action{color:#876b3d}
+.admin-app .product-row:hover{background:#f4f0e8}
+.admin-app .table-card{background:#fbfaf6;border-color:#e4ded2}
+.admin-app .qr-link{background:#f0ede5;border-color:#e4ded2}
+.admin-app .sales-bars{border-bottom-color:#e9e3d8}
