@@ -1002,7 +1002,8 @@ async function api(req, res, url) {
     ).all(rid);
     const sales = db.prepare(
       "SELECT date(created_at,'localtime') AS day, " +
-      "COALESCE(SUM(CASE WHEN status!='cancelled' THEN total ELSE 0 END),0) AS revenue " +
+      "COALESCE(SUM(CASE WHEN status!='cancelled' THEN total ELSE 0 END),0) AS revenue, " +
+      "COUNT(CASE WHEN status!='cancelled' THEN 1 END) AS orders " +
       "FROM orders WHERE restaurant_id=? AND date(created_at,'localtime') >= " + range.currentStart +
       " AND date(created_at,'localtime') <= date('now','localtime') " +
       "GROUP BY date(created_at,'localtime') ORDER BY day"
