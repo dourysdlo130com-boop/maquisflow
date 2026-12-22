@@ -750,3 +750,25 @@ p,.muted,.eyebrow,.small,label,th,td,.btn,.nav button{
  .admin-app .sales-summary{gap:8px}
  .admin-app .sales-comparison{align-items:flex-start}
 }
+
+/* Menu management — curated Ivorian starter catalog */
+.admin-app .menu-page-heading{align-items:flex-end;gap:18px}
+.admin-app .menu-heading-actions{display:flex;gap:9px;flex-wrap:wrap}
+.admin-app .menu-starter-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:18px;padding:24px 26px;background:linear-gradient(125deg,#20382c,#17251f);border:1px solid #304b3b;color:#f8f5ee;overflow:hidden;position:relative}
+.admin-app .menu-starter-panel:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #d1b27b25;border-radius:50%;right:22%;top:-155px;pointer-events:none}
+.admin-app .menu-starter-copy{display:flex;align-items:center;gap:17px;position:relative;z-index:1}
+.admin-app .menu-starter-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:15px;background:#d1b27b;color:#1d2a22;font-size:22px}
+.admin-app .menu-starter-copy .eyebrow{color:#d1b27b}
+.admin-app .menu-starter-copy h2{margin:5px 0 6px;color:#fff;font-size:21px;letter-spacing:-.035em}
+.admin-app .menu-starter-copy p{margin:0;max-width:570px;color:#c7cec5;font-size:11px;line-height:1.7}
+.admin-app .menu-starter-panel>.btn{position:relative;z-index:1;white-space:nowrap;background:#d1b27b;color:#1d2a22;border:0}
+.admin-app .menu-starter-panel>.btn:hover{background:#e0c999}
+@media(max-width:760px){
+ .admin-app .menu-page-heading{align-items:stretch}
+ .admin-app .menu-heading-actions{width:100%}
+ .admin-app .menu-heading-actions .btn{flex:1}
+ .admin-app .menu-starter-panel{align-items:stretch;flex-direction:column;padding:20px}
+ .admin-app .menu-starter-copy{align-items:flex-start}
+ .admin-app .menu-starter-copy h2{font-size:18px}
+ .admin-app .menu-starter-panel>.btn{width:100%}
+}
